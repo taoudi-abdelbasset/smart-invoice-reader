@@ -1,0 +1,23 @@
+model_list:
+  - model_name: agent-llm
+    litellm_params:
+      model: gemini/YOUR_WORKING_GEMINI_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: agent-llm-2
+    litellm_params:
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+  - model_name: agent-llm-3
+    litellm_params:
+      model: openrouter/google/gemma-4-31b-it:free
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: agent-llm-local
+    litellm_params:
+      model: ollama/qwen2.5vl:7b
+      api_base: http://host.docker.internal:11434
+
+router_settings:
+  num_retries: 1
+  timeout: 60
+  fallbacks:
+    - agent-llm: [agent-llm-2, agent-llm-3, agent-llm-local]
